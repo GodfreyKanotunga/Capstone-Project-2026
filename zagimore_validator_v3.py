@@ -1,34 +1,3 @@
-"""
-Zagimore ETL Procedure Validator v3
-
-Author: Godfrey M. Kanotunga
-Project: Capstone-Project-2026
-Clarkson University - Applied Data Science
-
-Description:
-    Discovers all Zagimore staging databases on the Clarkson MySQL
-    server, runs each student's validation stored procedures, and
-    produces a diagnostic report explaining every failure in plain
-    language (duplicate loads, incomplete extracts, unloaded
-    warehouses, empty staging tables, missing databases).
-
-    Students who wrote no procedures are validated through a generic
-    fallback: their tables are located via INFORMATION_SCHEMA using
-    case-insensitive keyword matching on normalized table names, and
-    row counts are compared directly across the operational, DS, and
-    DW layers. These results are reported as GENERIC PASS or GENERIC
-    FAIL so partial credit can be assigned. Student databases are
-    never modified.
-
-    Output is a formatted Excel workbook (Summary, Detailed
-    Diagnostics, Grading Flags) and a raw CSV, both timestamped.
-
-    Databases that do not follow the standard naming conventions can
-    be registered in MANUAL_STUDENTS. The TAG constant selects the
-    semester; change it to reuse the script in future terms.
-
-"""
-
 import argparse
 import csv
 import datetime
@@ -37,15 +6,14 @@ import os
 import re
 import sys
 
-# Optional: load settings from a local .env file if python-dotenv is installed.
+
 try:
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
     pass
 
-# Login settings come from environment variables (or .env).
-# If DB_PASSWORD is not set, the script asks for it when it starts.
+
 DB_HOST = os.environ.get("DB_HOST", "mysql.clarksonmsda.org")
 DB_PORT = int(os.environ.get("DB_PORT", 3306))
 DB_USER = os.environ.get("DB_USER", "kanotugm")
@@ -838,9 +806,9 @@ def run(connect, cohort="all", output_dir=None):
     print(f"{'='*70}\n")
 
     os.makedirs(output_dir, exist_ok=True)
-    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M")
-    csv_path = os.path.join(output_dir, f"validation_report_v3_{stamp}.csv")
-    xlsx_path = os.path.join(output_dir, f"zagimore_validation_v3_{stamp}.xlsx")
+    stamp = datetime.datetime.now().strftime("%Y-%m-%d %H%M")
+    csv_path = os.path.join(output_dir, f"Validation Report v3 {stamp}.csv")
+    xlsx_path = os.path.join(output_dir, f"Zagimore Validation v3 {stamp}.xlsx")
     save_csv(all_results, csv_path)
     save_excel(all_results, xlsx_path, cohort_label)
     return all_results, csv_path, xlsx_path

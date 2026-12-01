@@ -5,7 +5,7 @@ import sys
 import re
 import os
 
-# Optional: load settings from a local .env file if python-dotenv is installed.
+
 try:
     from dotenv import load_dotenv
     load_dotenv()
@@ -23,7 +23,7 @@ if not DB_USER or not DB_PASSWORD:
 
 OUTPUT_CSV = os.environ.get(
     "OUTPUT_CSV",
-    os.path.join(os.path.expanduser("~"), "Desktop", "ETL-project", "validation_report_v2.csv")
+    os.path.join(os.path.expanduser("~"), "Desktop", "ETL-project", "Validation Report v2.csv")
 )
 
 SECTION_A_RE = re.compile(r'_S26_ZAGIMORE_DS$',        re.IGNORECASE)

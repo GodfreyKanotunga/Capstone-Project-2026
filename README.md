@@ -173,8 +173,8 @@ The script will:
 3. Run every check for every student and print the results.
 4. Print a final summary.
 5. Save two timestamped reports:
-   - `zagimore_validation_v3_YYYYMMDD_HHMM.xlsx`
-   - `validation_report_v3_YYYYMMDD_HHMM.csv`
+   - `Zagimore Validation v3 YYYY-MM-DD HHMM.xlsx`
+   - `Validation Report v3 YYYY-MM-DD HHMM.csv`
 
 ## How It Works
 
@@ -301,7 +301,7 @@ If the DS table can't be matched, the report lists the tables that are there and
 
 ## Output
 
-### Excel report (`zagimore_validation_v3_YYYYMMDD_HHMM.xlsx`)
+### Excel report (`Zagimore Validation v3 YYYY-MM-DD HHMM.xlsx`)
 
 | Sheet | Contents |
 |---|---|
@@ -311,7 +311,7 @@ If the DS table can't be matched, the report lists the tables that are there and
 
 Colours: green = PASS, blue = GENERIC PASS, red = FAIL, orange = GENERIC FAIL, grey = UNKNOWN / no database / connection error.
 
-### CSV report (`validation_report_v3_YYYYMMDD_HHMM.csv`)
+### CSV report (`Validation Report v3 YYYY-MM-DD HHMM.csv`)
 
 Raw data with one row per student per check:
 
@@ -388,7 +388,7 @@ MANUAL_STUDENTS = [
 
 - **No passwords in the code.** Login details come from `.env`, environment variables, or a hidden prompt.
 - **`.env` is never uploaded.** It is listed in `.gitignore`.
-- **Student reports are never uploaded.** Report files contain student usernames and results, so `.gitignore` excludes `validation_report_*.csv`, `zagimore_validation_*.xlsx` and `reports/`. Share reports only with the instructor.
+- **Student reports are never uploaded.** Report files contain student usernames and results, so `.gitignore` excludes the report files (`Validation Report*.csv`, `Zagimore Validation*.xlsx`) and `reports/`. Share reports only with the instructor.
 - **Read-only on student data.** The tool runs `SHOW DATABASES`, `INFORMATION_SCHEMA` queries, `SELECT COUNT(*)`, and `CALL` on validation procedures. The procedures are written by students, so run the tool with an account that has only the access it needs.
 
 ## Troubleshooting
@@ -431,7 +431,7 @@ The main limitation came from the department: there was no funding for LLM API t
 python zagimore_validator_v2.py
 ```
 
-v2 needs `DB_USER` and `DB_PASSWORD` set, checks DS databases only, and saves one CSV (default `~/Desktop/ETL-project/validation_report_v2.csv`, or set `OUTPUT_CSV`).
+v2 needs `DB_USER` and `DB_PASSWORD` set, checks DS databases only, and saves one CSV (default `~/Desktop/ETL-project/Validation Report v2.csv`, or set `OUTPUT_CSV`).
 
 ## Future Work
 
